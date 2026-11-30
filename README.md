@@ -40,7 +40,7 @@ Mecanismos de autenticação mal configurados, senhas fracas e ausência de cont
   nmap -sS -sV -p 21,80,139,445 <IP_ALVO>
 
 
-  3. Fundamentação Teórica
+## 3. Fundamentação Teórica
 Modalidades de Força Bruta
 Ataque de Dicionário: Utiliza uma wordlist pré-definida de palavras ou senhas comuns para testar acessos de forma mais rápida que a combinação aleatória pura.
 
@@ -56,10 +56,10 @@ Credential Stuffing: Testa pares usuario:senha vazados anteriormente em outros s
 Contexto de Exploração e Pós-Exploração
 Em testes de intrusão mais amplos, após a obtenção de acesso ou abertura de sessão (como em fluxos com msfconsole e Meterpreter), a fase de pós-exploração avalia o alcance do comprometimento — incluindo coleta de informações do sistema, transferência de arquivos (download / upload), migração de processos (migrate para um PID mais estável) e análise de escalonamento de privilégios.
 
-4. Cenários Práticos e Comandos com Medusa
+## 4. Cenários Práticos e Comandos com Medusa
 Substitua <IP_ALVO>, <USUARIO>, <ARQUIVO_USUARIOS> e <ARQUIVO_SENHAS> pelos valores correspondentes ao seu laboratório.
 
-4.1 Força Bruta em FTP
+## 4.1 Força Bruta em FTP
 Avalia a exposição do serviço FTP (porta 21) a tentativas automatizadas de login utilizando uma lista de senhas:
 
 Bash
@@ -74,7 +74,7 @@ medusa -h <IP_ALVO> -u <USUARIO> -P wordlists/passwords.txt -M ftp -t 4
 
 -t 4: número de threads concorrentes (ajustável conforme estabilidade do alvo).
 
-4.2 Automação em Formulário Web (DVWA)
+## 4.2 Automação em Formulário Web (DVWA)
 Em aplicações web como o DVWA, ataques automatizados via formulário HTTP exigem identificar corretamente o método (POST ou GET), o caminho do formulário de login, os nomes dos campos de usuário e senha e a string que indica falha de autenticação:
 
 Bash
@@ -85,7 +85,7 @@ medusa -h <IP_ALVO> -u admin -P wordlists/passwords.txt -M http \
   -m DENY:"Login failed"
 Observação: Em aplicações protegidas por tokens anti-CSRF ou sessões específicas, ajustes adicionais de cabeçalhos/cookies ou ferramentas complementares de teste web podem ser necessários.
 
-4.3 Password Spraying e Enumeração em SMB
+## 4.3 Password Spraying e Enumeração em SMB
 Em serviços SMB (portas 139/445), a enumeração prévia de contas válidas ajuda a direcionar o teste sem gerar ruído desnecessário. O password spraying aplica uma senha específica (ou lista muito curta) em uma lista de usuários:
 
 Bash
@@ -97,16 +97,16 @@ medusa -h <IP_ALVO> -U wordlists/users.txt -p <SENHA_TESTE> -M smbnt -t 2
 
 -M smbnt: módulo SMB para autenticação Windows/Samba.
 
-5. Validação de Resultados e Evidências
+## 5. Validação de Resultados e Evidências
 Durante a execução do laboratório, a validação deve verificar:
 
 Conectividade e serviço ativo: confirmação de que a porta e o protocolo respondem no ambiente Host-Only.
 
 Identificação de credenciais válidas ou bloqueios: observação do retorno do Medusa para credenciais aceitas, rejeitadas ou eventuais limitações/bloqueios do serviço.
 
-Evidências visuais (opcional): capturas de tela organizadas em ./images/ (ex.: ![FTP](./images/ftp.png)).
+Evidências visuais (opcional): capturas de tela organizadas em ./images/.
 
-6. Recomendações de Mitigação e Defesa
+## 6. Recomendações de Mitigação e Defesa
 Política de Senhas e MFA: exigir senhas longas e não reutilizadas, combinadas com Autenticação Multifator (MFA) sempre que possível.
 
 Rate Limiting e Proteção contra Automação: aplicar limitação de taxa de requisições, bloqueio temporário progressivo ou desafios anti-automação (CAPTCHA / reCAPTCHA) em fluxos de login.
@@ -115,7 +115,7 @@ Hardening de Serviços: desabilitar protocolos legados ou desnecessários (como 
 
 Monitoramento e Resposta: centralizar logs de autenticação (tentativas falhas em série, spraying distribuído por IP/conta) e configurar alertas para comportamentos anômalos.
 
-7. Estrutura do Repositório
+## 7. Estrutura do Repositório
 Plaintext
 .
 ├── README.md
@@ -128,5 +128,3 @@ Plaintext
 1. No seu repositório, clique no ícone de **lápis** no canto superior direito da caixa do `README`.
 2. Selecione tudo (`Ctrl + A`), apague e cole (`Ctrl + V`) o bloco acima.
 3. Clique no botão verde **Commit changes...** (e confirme na janela que abrir).
-
-Depois disso, é só copiar o link `[https://github.com/Viniciuszevedo/dio-bruteforce-medusa-kali](https://github.com/Viniciuszevedo/dio-bruteforce-medusa-kali)` e enviar na DIO.

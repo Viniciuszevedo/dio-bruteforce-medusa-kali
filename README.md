@@ -123,8 +123,3 @@ Plaintext
 │   ├── users.txt
 │   └── passwords.txt
 └── images/          # Capturas de tela opcionais da execução em laboratório
-
-### Como salvar no GitHub agora:
-1. No seu repositório, clique no ícone de **lápis** no canto superior direito da caixa do `README`.
-2. Selecione tudo (`Ctrl + A`), apague e cole (`Ctrl + V`) o bloco acima.
-3. Clique no botão verde **Commit changes...** (e confirme na janela que abrir).
